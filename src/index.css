@@ -1,10 +1,187 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-body {
-  font-family: 'Inter', sans-serif;
+@theme {
+  --color-paper: #edf0f4;
+  --color-paper-2: #e1e6ed;
+  --color-ink: #13203f;
+  --color-ink-soft: #4a5675;
+  --color-line: #c7cfdb;
+  --color-gold: #f2b12e;
+  --color-gold-soft: #f8d88e;
+  --color-live: #138a5c;
+  --color-night: #0e1830;
+  --color-night-2: #1a2850;
+  --color-mist: #a9b6cf;
+
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
-html {
-  scroll-behavior: smooth;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-night :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Condensed display headings — the page's one typographic voice */
+.display {
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Spring name: each letter carries its own width/weight */
+.spring-name {
+  font-stretch: 82%;
+  font-weight: 640;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-size: clamp(4.25rem, 19.5vw, 11rem);
+}
+
+@media (min-width: 1024px) {
+  .spring-name {
+    font-size: clamp(8rem, 11.5vw, 10.75rem);
+  }
+}
+
+.spring-name [data-l] {
+  display: inline-block;
+  will-change: font-stretch, font-weight;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* Row highlight wipe in the project index */
+.row-wipe {
+  background-image: linear-gradient(var(--color-gold), var(--color-gold));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.45s var(--ease-out-quint);
+}
+
+.row-wipe:hover,
+.row-wipe:focus-visible {
+  background-size: 100% 100%;
+}
+
+.row-wipe:hover *,
+.row-wipe:focus-visible * {
+  color: var(--color-ink);
+}
+
+/* Native dialog with enter/exit transitions */
+dialog.project-dialog {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.25s var(--ease-out-quint),
+    transform 0.4s var(--ease-spring),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+dialog.project-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  dialog.project-dialog[open] {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+dialog.project-dialog::backdrop {
+  background: rgb(14 24 48 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background 0.3s,
+    backdrop-filter 0.3s,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+dialog.project-dialog[open]::backdrop {
+  background: rgb(14 24 48 / 0.6);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  dialog.project-dialog[open]::backdrop {
+    background: rgb(14 24 48 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
