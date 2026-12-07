@@ -66,21 +66,21 @@ export const PROJECTS = [
   },
   {
     id: 'syvanteq-sms',
-    title: 'SyvanteQ SMS',
+    title: 'PolariSMS',
     tagline: 'Next-generation school management and LMS',
     category: 'syvanteq',
     year: '2026',
     featured: true,
     image: '/projects/syvanteq-sms.webp',
     gallery: ['/projects/syvanteq-sms.webp', '/projects/syvanteq-sms-lms.webp'],
-    liveUrl: 'https://sms.syvanteq.cloud-ip.cc',
+    liveUrl: 'https://polarisms.syvanteq.com',
     repoUrl: 'https://github.com/SyvanteQ/syvanteq_sms',
     summary:
       'Full-stack school operating system combining registrar enrollment, student loading, electronic class records, cashiering, built-in LMS, and an AI help assistant.',
     highlights: [
       'Role-scoped portals for registrar, finance, teachers, students, parents, and deans',
       'Built-in lessons, quizzes, tasks, and automated grade computation',
-      'Shares unified identity and SSO with SyvanteQ HRIS, Tapping, and ERP',
+      'Shares unified identity and SSO with VespERP, Tapping, and ERP',
     ],
     metrics: [
       { value: '6+', label: 'Role portals' },
@@ -220,19 +220,19 @@ export const PROJECTS = [
   },
   {
     id: 'syvanteq-hris',
-    title: 'SyvanteQ HRIS',
+    title: 'VespERP',
     tagline: 'Employee records, attendance, and payroll runs',
     category: 'syvanteq',
     year: '2026',
     image: '/projects/syvanteq-hris.webp',
     gallery: ['/projects/syvanteq-hris.webp', '/projects/syvanteq-hris-payroll.webp'],
-    liveUrl: 'https://hris.syvanteq.cloud-ip.cc',
+    liveUrl: 'https://vesperp.syvanteq.com',
     repoUrl: 'https://github.com/SyvanteQ/syvanteq_hr',
     summary:
       'End-to-end human resource and payroll engine featuring Philippine statutory deductions, leave approvals, attendance logs, Excel exports, and automated payslips.',
     highlights: [
       'Built-in SSS, PhilHealth, Pag-IBIG, and withholding tax calculations',
-      'Direct identity and attendance integration with SyvanteQ SMS and Tapping',
+      'Direct identity and attendance integration with PolariSMS and Tapping',
       'Exportable payroll registers and per-employee printable payslips',
     ],
     metrics: [
@@ -276,7 +276,7 @@ export const PROJECTS = [
     year: '2026',
     image: '/projects/syvanteq-main.webp',
     gallery: ['/projects/syvanteq-main.webp'],
-    liveUrl: 'https://syvanteq.cloud-ip.cc',
+    liveUrl: 'https://syvanteq.com',
     repoUrl: 'https://github.com/SyvanteQ/syvanteq_main',
     summary:
       'Public business platform and private admin console for SyvanteQ, featuring project showcases, inquiry rate limiting, promotion attribution, and lead tracking.',
@@ -545,27 +545,27 @@ export const ECOSYSTEM_LAYERS = [
     name: 'Unified Identity & SSO Core',
     role: 'Foundation layer',
     color: '#F5A623',
-    url: 'https://syvanteq.cloud-ip.cc',
+    url: 'https://syvanteq.com',
     summary:
       'Single MySQL identity schema (users, portals, roles, and employee profiles) powering every SyvanteQ application from one sign-in.',
     connections: ['Shared Auth.js sessions', 'Multi-portal RBAC', 'Central audit trail'],
   },
   {
     id: 'sms',
-    name: 'SyvanteQ SMS & Built-In LMS',
+    name: 'PolariSMS — SMS & Built-In LMS',
     role: 'Academic operations',
     color: '#38BDF8',
-    url: 'https://sms.syvanteq.cloud-ip.cc',
+    url: 'https://polarisms.syvanteq.com',
     summary:
       'Enrollment, registrar loading, electronic class records, student ledgers, online payments, and AI campus assistance.',
     connections: ['Live attendance from Tapping', 'Faculty profiles from HRIS', 'Parent & student portals'],
   },
   {
     id: 'hris',
-    name: 'SyvanteQ HRIS & Payroll',
+    name: 'VespERP — HRIS & Payroll',
     role: 'People & compensation',
     color: '#34D399',
-    url: 'https://hris.syvanteq.cloud-ip.cc',
+    url: 'https://vesperp.syvanteq.com',
     summary:
       'Complete employee lifecycle, leave tracking, time logs, Philippine statutory deductions, payroll runs, and payslip generation.',
     connections: ['Gate logs from Tapping', 'Department rosters', 'Excel & PDF registers'],

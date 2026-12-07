@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import Header from './components/Header';
 import ProjectDialog from './components/ProjectDialog';
 import Hero from './sections/Hero';
+import Reel from './sections/Reel';
 import Work from './sections/Work';
 import Systems from './sections/Systems';
 import About from './sections/About';
@@ -31,6 +32,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Reel onOpen={setProject} />
         <Work onOpen={setProject} />
         <Systems />
         <About />

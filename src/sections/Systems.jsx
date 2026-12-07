@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { ECOSYSTEM_LAYERS } from '../data/projects';
+import ScrollStage from '../components/ScrollStage';
 
 const LAYER = Object.fromEntries(ECOSYSTEM_LAYERS.map((l) => [l.id, l]));
 
@@ -10,6 +11,9 @@ const NODES = [
   { id: 'hris', label: 'HRIS & Payroll', x: 424, y: 176, w: 200, h: 72 },
   { id: 'identity', label: 'Identity & sign-in core', x: 16, y: 344, w: 608, h: 72 },
 ];
+
+// Scrolling through the pinned section walks the suite in this order.
+const ORDER = ['tapping', 'sms', 'hris', 'identity'];
 
 const EDGES = [
   { from: 'tapping', to: 'sms', d: 'M250 88 C 200 130, 140 130, 116 176', label: 'attendance', lx: 150, ly: 122 },
@@ -25,18 +29,35 @@ export default function Systems() {
   const related = (e) => e.from === selected || e.to === selected;
 
   return (
-    <section id="systems" className="border-t border-line bg-paper-2/60 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="max-w-3xl">
-          <h2 className="display text-6xl sm:text-8xl">How the suite connects</h2>
-          <p className="mt-5 text-lg text-ink-soft">
-            SyvanteQ is the school and business suite I designed end to end. Every app signs in
-            through one identity core and passes data to the others as it happens. Pick a system
-            to see what it sends and receives.
-          </p>
+    <ScrollStage
+      id="systems"
+      labelledBy="systems-title"
+      screens={3.2}
+      steps={ORDER.length}
+      onStep={(step) => setSelected(ORDER[step])}
+      className="suite border-t border-line bg-paper-2/60"
+      stageClassName="flex items-center"
+    >
+      <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-8 lg:py-10">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-3xl">
+            <h2 id="systems-title" className="display text-6xl sm:text-7xl">How the suite connects</h2>
+            <p className="mt-4 text-lg text-ink-soft">
+              SyvanteQ is the school and business suite I designed end to end. Every app signs in
+              through one identity core and passes data to the others as it happens. Keep
+              scrolling to walk through it, or pick a system.
+            </p>
+          </div>
+          <ol className="suite-steps hidden lg:flex" aria-hidden="true">
+            {ORDER.map((id) => (
+              <li key={id} className={id === selected ? 'is-on' : ''}>
+                {NODES.find((n) => n.id === id).label}
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <svg
             viewBox="0 0 640 432"
             className="w-full overflow-visible"
@@ -147,6 +168,6 @@ export default function Systems() {
           </div>
         </div>
       </div>
-    </section>
+    </ScrollStage>
   );
 }

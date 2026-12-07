@@ -66,7 +66,7 @@ export default function Contact() {
     <section id="contact" className="on-night bg-night py-20 text-paper sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <h2 className="display text-6xl sm:text-8xl">Let's build something</h2>
+          <h2 className="reveal display text-6xl sm:text-8xl">Let's build something</h2>
           <p className="mt-6 max-w-md text-lg text-mist">
             Hiring, or have a school system, ERP or interactive product in mind? Tell me about it.
             I usually reply within a day.

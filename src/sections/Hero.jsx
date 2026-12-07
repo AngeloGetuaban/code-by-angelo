@@ -43,9 +43,11 @@ export default function Hero() {
         </p>
 
         <div className="mt-6 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <SpringName lines={['Angelo', 'Getuaban']} className="-ml-[0.04em] select-none" />
+          <div className="hero-name">
+            <SpringName lines={['Angelo', 'Getuaban']} className="-ml-[0.04em] select-none" />
+          </div>
 
-          <figure className="relative hidden w-[17rem] shrink-0 lg:block xl:w-[19rem]">
+          <figure className="hero-portrait relative hidden w-[17rem] shrink-0 lg:block xl:w-[19rem]">
             <img
               src={portrait}
               alt="Michael Angelo Getuaban"

@@ -172,6 +172,179 @@ dialog.project-dialog[open]::backdrop {
   display: none;
 }
 
+
+/* ---------- Scroll stages ---------- */
+
+/* Pinned only on wide screens with motion allowed; otherwise a normal block. */
+.scroll-stage {
+  position: relative;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .scroll-stage {
+    height: calc(var(--screens, 1) * 100svh);
+  }
+  .scroll-stage-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+/* Selected work reel */
+.reel-viewport {
+  margin-top: 2.5rem;
+}
+.reel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86vw, 26rem);
+  gap: 1.25rem;
+  padding: 0 1rem 1.5rem;
+  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  overscroll-behavior-x: contain;
+}
+.reel-panel {
+  scroll-snap-align: start;
+}
+.reel-media {
+  aspect-ratio: 16 / 10;
+}
+.reel-index {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.4rem;
+  font-size: 3.5rem;
+  color: rgb(255 255 255 / 0.9);
+  text-shadow: 0 2px 18px rgb(14 24 48 / 0.55);
+  pointer-events: none;
+}
+.reel-meter {
+  min-width: 11rem;
+  text-align: right;
+}
+.reel-bar {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+.reel-bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-gold);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+@media (min-width: 640px) {
+  .reel-track { padding-inline: 2rem; grid-auto-columns: min(70vw, 32rem); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .reel .scroll-stage-pin {
+    display: flex;
+    flex-direction: column;
+  }
+  .reel-viewport {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin-top: 0;
+    overflow: hidden;
+  }
+  .reel-track {
+    overflow: visible;
+    scroll-snap-type: none;
+    grid-auto-columns: min(58vw, 54rem);
+    gap: 3rem;
+    padding-inline: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+    padding-bottom: 0;
+    transform: translate3d(calc(var(--p, 0) * var(--dist, 0px) * -1), 0, 0);
+    will-change: transform;
+  }
+  .reel-media {
+    aspect-ratio: auto;
+    height: clamp(13rem, 100svh - 26rem, 30rem);
+  }
+  /* The panel nearest the middle comes forward; the rest settle back slightly */
+  .reel-panel {
+    --d: min(1, max(calc((var(--p, 0) - var(--t)) * (var(--n) - 1)), calc((var(--t) - var(--p, 0)) * (var(--n) - 1))));
+    transform: scale(calc(1 - var(--d) * 0.07));
+    opacity: calc(1 - var(--d) * 0.45);
+    transform-origin: center 40%;
+  }
+  .reel-index {
+    font-size: 5.5rem;
+  }
+}
+
+/* Suite walkthrough: which system the scroll is on */
+.suite-steps {
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.suite-steps li {
+  position: relative;
+  padding: 0.35rem 0.8rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  transition: color 0.3s ease;
+}
+.suite-steps li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.8rem 0;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--color-line);
+  transition: background-color 0.3s ease;
+}
+.suite-steps li.is-on {
+  color: var(--color-ink);
+}
+.suite-steps li.is-on::after {
+  background: var(--color-gold);
+}
+
+/* ---------- Scroll-linked touches (CSS scroll timelines, static where unsupported) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The hero recedes as you scroll away from it */
+    .hero-portrait {
+      animation: hero-portrait linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-name {
+      animation: hero-name linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+    /* Headings rise in as they reach the viewport */
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes hero-portrait {
+  to { transform: translateY(-14%) rotate(-3deg) scale(0.92); }
+}
+@keyframes hero-name {
+  to { transform: translateY(-18%); opacity: 0.25; }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 40% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

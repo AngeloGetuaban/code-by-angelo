@@ -1,60 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
 import { CATEGORIES, PROJECTS } from '../data/projects';
 import ProjectMedia, { thumbOf } from '../components/ProjectMedia';
-
-const FEATURED = [
-  { id: 'kipluo', span: 'lg:col-span-7', video: true },
-  { id: 'syvanteq-sms', span: 'lg:col-span-5' },
-  { id: 'apex-edge', span: 'lg:col-span-5' },
-  { id: 'tripkit', span: 'lg:col-span-7' },
-].map((f) => ({ ...f, project: PROJECTS.find((p) => p.id === f.id) }));
-
-const host = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-
-function FeaturedTile({ project, span, video, onOpen }) {
-  return (
-    <article className={`group relative ${span}`}>
-      <button
-        type="button"
-        onClick={() => onOpen(project)}
-        className="block w-full text-left"
-        aria-label={`${project.title}: open details`}
-      >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-paper-2 ring-1 ring-ink/10 lg:aspect-auto lg:h-[24rem] xl:h-[27rem]">
-          <ProjectMedia
-            project={project}
-            size="full"
-            video={video}
-            className="transition-transform duration-700 ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
-          />
-          {video && (
-            <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-paper/90 px-3 py-1 text-xs font-semibold backdrop-blur">
-              <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-              Video
-            </span>
-          )}
-        </div>
-        <div className="mt-4 flex items-baseline justify-between gap-4">
-          <h3 className="display text-3xl sm:text-4xl">{project.title}</h3>
-          <span className="text-sm tabular-nums text-ink-soft">{project.year}</span>
-        </div>
-        <p className="mt-1 max-w-prose text-ink-soft">{project.tagline}</p>
-      </button>
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1 text-[0.95rem] font-semibold underline decoration-gold decoration-2 underline-offset-4 transition hover:decoration-ink"
-        >
-          {host(project.liveUrl)}
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </a>
-      )}
-    </article>
-  );
-}
 
 // A thumbnail that trails the cursor over the index, on a spring.
 function useCursorPreview() {
@@ -162,24 +108,10 @@ export default function Work({ onOpen }) {
   }, []);
 
   return (
-    <section id="work" ref={sectionRef} className="border-t border-line py-20 sm:py-28">
+    <section id="projects" ref={sectionRef} className="border-t border-line py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="display text-6xl sm:text-8xl">Selected work</h2>
-          <p className="max-w-md text-ink-soft">
-            Things I've designed, built and deployed myself, from the database to the server they
-            run on.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-x-8 gap-y-14 lg:grid-cols-12">
-          {FEATURED.map((f) => (
-            <FeaturedTile key={f.id} {...f} onOpen={onOpen} />
-          ))}
-        </div>
-
-        <div className="mt-24 flex flex-wrap items-end justify-between gap-6">
-          <h3 className="display text-4xl sm:text-5xl">Every project</h3>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="reveal display text-5xl sm:text-6xl">Every project</h2>
           <div
             role="group"
             aria-label="Filter projects"

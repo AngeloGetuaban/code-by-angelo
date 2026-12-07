@@ -84,7 +84,7 @@ export default function About() {
         </div>
 
         <div>
-          <h2 className="display text-6xl sm:text-8xl">About me</h2>
+          <h2 className="reveal display text-6xl sm:text-8xl">About me</h2>
           <div className="mt-8 max-w-[42rem] space-y-5 text-lg leading-relaxed">
             <p>
               I'm a full-stack developer from Cagayan de Oro. Most of my week goes to software that
